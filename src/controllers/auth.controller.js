@@ -16,3 +16,20 @@ exports.register = asyncHandler(async (req, res) => {
     },
   });
 });
+
+exports.login = asyncHandler(async (req, res) => {
+  const { email, password } = req.body;
+  const { user, token } = await authService.loginUser({ email, password });
+
+  res.status(200).json({
+    success: true,
+    message: "Login successful",
+    token,
+    data: {
+      id: user._id,
+      name: user.name,
+      email: user.email,
+      role: user.role,
+    },
+  });
+});
