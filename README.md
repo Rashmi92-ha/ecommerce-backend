@@ -11,4 +11,9 @@ Node.js, Express, MongoDB Atlas, Mongoose, JWT
 3. Copy `.env.example` to `.env` and fill in your values
 4. Run `npm run dev`
 
+## API Endpoints
+| Method | Endpoint | Description | Auth |
+|---|---|---|---|
+| POST | /api/auth/register | Register a new user | No |
+
 > Full documentation will be added as features are completed.
