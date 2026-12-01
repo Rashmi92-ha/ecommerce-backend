@@ -1,6 +1,8 @@
 const express = require("express");
 const cors = require("cors");
 const morgan = require("morgan");
+const authRoutes = require("./routes/auth.routes");
+const errorHandler = require("./middleware/errorHandler");
 
 const app = express();
 
@@ -15,5 +17,16 @@ if (process.env.NODE_ENV === "development") {
 app.get("/", (req, res) => {
   res.status(200).json({ success: true, message: "E-Commerce API is running" });
 });
+
+// API routes
+app.use("/api/auth", authRoutes);
+
+// 404 for unknown routes
+app.use((req, res) => {
+  res.status(404).json({ success: false, message: "Route not found" });
+});
+
+// Must be the LAST middleware
+app.use(errorHandler);
 
 module.exports = app;
