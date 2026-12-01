@@ -16,3 +16,12 @@ exports.registerRules = [
     .isLength({ min: 6 })
     .withMessage("Password must be at least 6 characters"),
 ];
+
+exports.loginRules = [
+  body("email")
+    .trim()
+    .isEmail()
+    .withMessage("Enter a vaild email")
+    .normalizeEmail(),
+  body("password").notEmpty().withMessage("Password is required"),
+];
