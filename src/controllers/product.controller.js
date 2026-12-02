@@ -31,3 +31,13 @@ exports.deleteProduct = asyncHandler(async (req, res) => {
     message: "Product deleted successfully",
   });
 });
+
+exports.listProducts = asyncHandler(async (req, res) => {
+  const { products, pagination } = await productService.listProducts(req.query);
+  res.status(200).json({
+    success: true,
+    count: products.length,
+    pagination,
+    data: products,
+  });
+});

@@ -40,4 +40,11 @@ const productSchema = new mongoose.Schema(
   },
   { timestamps: true },
 );
+
+// Full-text search on name and description
+productSchema.index({ name: "text", description: "text" });
+
+// Default sort (newest first)
+productSchema.index({ createdAt: -1 });
+
 module.exports = mongoose.model("Product", productSchema);
