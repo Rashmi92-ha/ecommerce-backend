@@ -40,4 +40,12 @@ npm run seed:products
 ```
 This deletes all existing products and inserts 12 sample products.
 
-> Full documentation will be added as features are completed.
+## Environment variables
+| Variable | Description |
+|---|---|
+| PORT | Server port (default 5000) |
+| NODE_ENV | `development` or `production` |
+| MONGO_URI | MongoDB Atlas connection string |
+| JWT_SECRET | Secret for signing tokens |
+| JWT_EXPIRES_IN | Token lifetime, e.g. `7d` |
+| CLIENT_URL | Allowed frontend origins, comma-separated, no trailing slash |
