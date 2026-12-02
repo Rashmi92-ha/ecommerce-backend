@@ -94,3 +94,130 @@ exports.placeOrder = async (userId, shippingAddress, paymentMethod = "COD") => {
 
   return order;
 };
+
+// Which status changes are allowed
+const TRANSITIONS = {
+  pending: ["processing", "cancelled"],
+  processing: ["shipped", "cancelled"],
+  shipped: ["delivered"],
+  delivered: [],
+  cancelled: [],
+};
+
+const restock = (items) =>
+  Promise.all(
+    items.map((item) =>
+      Product.updateOne(
+        { _id: item.product },
+        { $inc: { stock: item.quantity } },
+      ),
+    ),
+  );
+
+// Shared paginated list used by "my orders" and "all orders"
+const listOrders = async (
+  filter,
+  queryParams,
+  { populateUser = false } = {},
+) => {
+  const page = parseInt(queryParams.page, 10) || 1;
+  const limit = Math.min(parseInt(queryParams.limit, 10) || 10, 50);
+
+  if (queryParams.status) filter.status = queryParams.status;
+
+  let findQuery = Order.find(filter)
+    .sort({ createdAt: -1, _id: -1 })
+    .skip((page - 1) * limit)
+    .limit(limit);
+  if (populateUser) findQuery = findQuery.populate("user", "name email");
+
+  const [orders, total] = await Promise.all([
+    findQuery,
+    Order.countDocuments(filter),
+  ]);
+
+  return {
+    orders,
+    pagination: {
+      total,
+      page,
+      limit,
+      totalPages: Math.ceil(total / limit),
+      hasNextPage: page * limit < total,
+      hasPrevPage: page > 1,
+    },
+  };
+};
+
+exports.listMyOrders = (userId, queryParams) =>
+  listOrders({ user: userId }, queryParams);
+
+exports.listAllOrders = (queryParams) =>
+  listOrders({}, queryParams, { populateUser: true });
+
+exports.getOrder = async (user, id) => {
+  const order = await Order.findById(id);
+  const isOwner = order && order.user.equals(user._id);
+
+  // Same 404 for "doesn't exist" and "not yours": we don't reveal which
+  if (!order || (!isOwner && user.role !== "admin")) {
+    throw new AppError("Order not found", 404);
+  }
+
+  if (user.role === "admin") {
+    await order.populate("user", "name email");
+  }
+  return order;
+};
+
+exports.cancelMyOrder = async (userId, id) => {
+  const order = await Order.findOne({ _id: id, user: userId });
+  if (!order) throw new AppError("Order not found", 404);
+  if (order.status !== "pending") {
+    throw new AppError("Only pending orders can be cancelled", 400);
+  }
+
+  // Change the status only if it is STILL pending (prevents double restock)
+  const updated = await Order.findOneAndUpdate(
+    { _id: id, user: userId, status: "pending" },
+    { status: "cancelled" },
+    { new: true },
+  );
+
+  if (!updated) {
+    throw new AppError("Only pending orders can be cancelled", 400);
+  }
+
+  await restock(updated.items);
+  return updated;
+};
+
+exports.updateStatus = async (id, nextStatus) => {
+  const order = await Order.findById(id);
+  if (!order) throw new AppError("Order not found", 404);
+
+  if (!TRANSITIONS[order.status].includes(nextStatus)) {
+    throw new AppError(
+      `Cannot change status from ${order.status} to ${nextStatus}`,
+      400,
+    );
+  }
+
+  // Compare-and-set: only update if the status is still what we just read
+  const updated = await Order.findOneAndUpdate(
+    { _id: id, status: order.status },
+    { status: nextStatus },
+    { new: true },
+  );
+  if (!updated) {
+    throw new AppError(
+      "Order was just changed by someone else, please retry",
+      409,
+    );
+  }
+
+  if (nextStatus === "cancelled") {
+    await restock(updated.items);
+  }
+  return updated;
+};
