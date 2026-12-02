@@ -15,7 +15,6 @@ Node.js, Express, MongoDB Atlas, Mongoose, JWT
 | Method | Endpoint | Description | Auth |
 |---|---|---|---|
 | POST | /api/auth/register | Register a new user | No |
-
 | GET | /api/products/:id | Get a product | No |
 | POST | /api/products | Create a product | Admin |
 | PATCH | /api/products/:id | Update a product | Admin |
