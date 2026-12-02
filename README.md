@@ -23,4 +23,10 @@ Node.js, Express, MongoDB Atlas, Mongoose, JWT
 | DELETE | /api/products/:id | Delete a product | Admin |
 | GET | /api/products | List products (pagination, search, filter, sort) | No |
 
+## Seed sample data (development only)
+```bash
+npm run seed:products
+```
+This deletes all existing products and inserts 12 sample products.
+
 > Full documentation will be added as features are completed.
