@@ -16,4 +16,9 @@ Node.js, Express, MongoDB Atlas, Mongoose, JWT
 |---|---|---|---|
 | POST | /api/auth/register | Register a new user | No |
 
+| GET | /api/products/:id | Get a product | No |
+| POST | /api/products | Create a product | Admin |
+| PATCH | /api/products/:id | Update a product | Admin |
+| DELETE | /api/products/:id | Delete a product | Admin |
+
 > Full documentation will be added as features are completed.
