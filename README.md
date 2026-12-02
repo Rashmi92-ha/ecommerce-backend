@@ -28,6 +28,11 @@ Node.js, Express, MongoDB Atlas, Mongoose, JWT
 | DELETE | /api/cart/items/:productId | Remove item | Yes |
 | DELETE | /api/cart | Clear cart | Yes |
 | POST | /api/orders | Place an order from the cart | Yes |
+| GET | /api/orders/my | My orders | Yes |
+| GET | /api/orders/:id | Get one order (owner or admin) | Yes |
+| PATCH | /api/orders/:id/cancel | Cancel a pending order | Yes |
+| GET | /api/orders | List all orders | Admin |
+| PATCH | /api/orders/:id/status | Update order status | Admin |
 
 ## Seed sample data (development only)
 ```bash
