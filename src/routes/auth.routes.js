@@ -4,9 +4,10 @@ const { register, login, getMe } = require("../controllers/auth.controller");
 const { registerRules, loginRules } = require("../validations/auth.validation");
 const validate = require("../middleware/validate");
 const { protect, authorize } = require("../middleware/auth");
+const { authLimiter } = require("../middleware/rateLimiter");
 
-router.post("/register", registerRules, validate, register);
-router.post("/login", loginRules, validate, login);
+router.post("/register", authLimiter, registerRules, validate, register);
+router.post("/login", authLimiter, loginRules, validate, login);
 
 //Protected
 router.get("/me", protect, getMe);
