@@ -5,6 +5,7 @@ const authRoutes = require("./routes/auth.routes");
 const errorHandler = require("./middleware/errorHandler");
 const productRoutes = require("./routes/product.routes");
 const cartRoutes = require("./routes/cart.routes");
+const orderRoutes = require("./routes/order.routes");
 
 const app = express();
 
@@ -24,6 +25,7 @@ app.get("/", (req, res) => {
 app.use("/api/auth", authRoutes);
 app.use("/api/products", productRoutes);
 app.use("/api/cart", cartRoutes);
+app.use("/api/orders", orderRoutes);
 
 // 404 for unknown routes
 app.use((req, res) => {
