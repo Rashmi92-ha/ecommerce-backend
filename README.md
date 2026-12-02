@@ -21,5 +21,6 @@ Node.js, Express, MongoDB Atlas, Mongoose, JWT
 | POST | /api/products | Create a product | Admin |
 | PATCH | /api/products/:id | Update a product | Admin |
 | DELETE | /api/products/:id | Delete a product | Admin |
+| GET | /api/products | List products (pagination, search, filter, sort) | No |
 
 > Full documentation will be added as features are completed.
