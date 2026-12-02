@@ -22,6 +22,11 @@ Node.js, Express, MongoDB Atlas, Mongoose, JWT
 | PATCH | /api/products/:id | Update a product | Admin |
 | DELETE | /api/products/:id | Delete a product | Admin |
 | GET | /api/products | List products (pagination, search, filter, sort) | No |
+| GET | /api/cart | Get my cart | Yes |
+| POST | /api/cart/items | Add item to cart | Yes |
+| PATCH | /api/cart/items/:productId | Update item quantity | Yes |
+| DELETE | /api/cart/items/:productId | Remove item | Yes |
+| DELETE | /api/cart | Clear cart | Yes |
 
 ## Seed sample data (development only)
 ```bash
