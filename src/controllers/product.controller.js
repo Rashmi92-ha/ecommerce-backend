@@ -41,3 +41,8 @@ exports.listProducts = asyncHandler(async (req, res) => {
     data: products,
   });
 });
+
+exports.getCategories = asyncHandler(async (req, res) => {
+  const categories = await productService.getCategories();
+  res.status(200).json({ success: true, data: categories });
+});
