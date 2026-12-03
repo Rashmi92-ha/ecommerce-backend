@@ -3,21 +3,47 @@ const logger = require("../utils/logger");
 
 const connectDB = async () => {
   try {
+    if (!process.env.MONGO_URI) {
+      throw new Error("MONGO_URI is missing");
+    }
+
+    const dns = require("node:dns").promises;
+
+    const checkMongoDNS = async () => {
+      const uri = process.env.MONGO_URI;
+      const hostname = new URL(uri).hostname;
+
+      logger.info(`Checking MongoDB DNS for: ${hostname}`);
+
+      const records = await dns.resolveSrv(`_mongodb._tcp.${hostname}`);
+
+      logger.info("MongoDB SRV records resolved", { records });
+    };
     const conn = await mongoose.connect(process.env.MONGO_URI, {
-      serverSelectionTimeoutMS: 10000,
+      serverSelectionTimeoutMS: 15000,
     });
+
     logger.info(`MongoDB connected: ${conn.connection.host}`);
 
-    // Problems after the first connection
-    mongoose.connection.on("disconnected", () =>
-      logger.warn("MongoDB disconnected"),
-    );
-    mongoose.connection.on("error", (err) =>
-      logger.error(`MongoDB error: ${err.message}`),
-    );
+    mongoose.connection.on("disconnected", () => {
+      logger.warn("MongoDB disconnected");
+    });
+
+    mongoose.connection.on("error", (err) => {
+      logger.error("MongoDB connection error", {
+        message: err.message,
+      });
+    });
+
+    return conn;
   } catch (error) {
-    logger.error(`MongoDB connection error: ${error.message}`);
-    process.exit(1);
+    logger.error("MongoDB connection failed", {
+      name: error.name,
+      message: error.message,
+      cause: error.cause?.message,
+    });
+
+    throw error;
   }
 };
 
