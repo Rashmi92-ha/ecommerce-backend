@@ -99,3 +99,8 @@ exports.listProducts = async (queryParams) => {
     },
   };
 };
+
+exports.getCategories = async () => {
+  const categories = await Product.distinct("category");
+  return categories.sort();
+};
