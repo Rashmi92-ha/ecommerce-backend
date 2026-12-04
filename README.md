@@ -2,9 +2,9 @@
 
 REST API for a MERN e-commerce app: authentication with roles, product catalog, cart, and orders.
 
-- **Live API:** https://YOUR-SERVICE.onrender.com
-- **Live app:** https://YOUR-APP.vercel.app
-- **Frontend repo:** https://github.com/YOUR-USERNAME/ecommerce-frontend
+- **Live API:** https://dashboard.render.com/web/srv-dc8i7ivlot8c73asflq0/deploys
+- **Live app:** https://sage-sopapillas-800d64.netlify.app/
+- **Frontend repo:** https://github.com/Rashmi92-ha/ecommerce-frontend
 
 > The API runs on a free Render instance that sleeps after 15 minutes of inactivity. The first request can take about a minute.
 
