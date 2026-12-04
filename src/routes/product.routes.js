@@ -19,8 +19,8 @@ const { protect, authorize } = require("../middleware/auth");
 
 // Public
 router.get("/", listProductsRules, validate, listProducts);
-router.get("/:id", idRule, validate, getProduct);
 router.get("/categories", getCategories);
+router.get("/:id", idRule, validate, getProduct);
 
 // Admin only
 router.post("/", protect, authorize("admin"), createProductRules, validate, createProduct);
